@@ -35,7 +35,7 @@ To declare which classes it will provide to the application each provider has to
 
 It is returning an array containing all IDs the provider wants to share:
 ```php
-public function provides() {
+public function provides(): array {
    return [
       'my_id_1',
       'my_id_2',
@@ -46,7 +46,23 @@ public function provides() {
 ### Subscriber declaration
 To declare which subscriber it will provider to the application each provider can use 3 methods returning ids from the subscribers from that type:
 - `get_common_subscribers`: Returns the ids of common subscribers.
+```php
+public function provides(): array {
+   return [
+      'my_id_1',
+      'my_id_2',
+   ];
+}
+``` 
 - `get_front_subscribers`: Returns the ids of front subscribers.
+```php
+public function provides(): array {
+   return [
+      'my_id_1',
+      'my_id_2',
+   ];
+}
+``` 
 - `get_admin_subscribers`: Returns the ids of admin subscribers.
 
 ### Classes loading
