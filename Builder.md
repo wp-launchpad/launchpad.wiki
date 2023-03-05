@@ -63,3 +63,44 @@ To create a service provider run the following command: `table my_table Mynamesp
 
 ### Fixture
 To create a service provider run the following command: `fixture MyClass`.
+
+## Extend the CLI
+It is possible to develop your own commands and add them to the Rocket launcher CLI.
+
+For that you need to create a ServiceProvider and make it implements `RocketLauncherBuilder\ServiceProviders\ServiceProviderInterface`.
+Your ServiceProvider will also to take 3 arguments for its constructor:
+- `RocketLauncherBuilder\Entities\Configurations $configs`: Configurations from the project.
+- `League\Flysystem\Filesystem $filesystem`: Filesystem initialized with as root the Rocket launcher's root folder.
+- `string $app_dir`: Folder where templates are in the main CLI package.
+
+Then you will have to create a class for your actual command extending `RocketLauncherBuilder\Commands\Command`.
+
+You will be then able to link the commmand to the provider this way:
+```php
+ /**
+     * Attach commands from the service provider to the cli.
+     *
+     * @param App $app cli.
+     *
+     * @return App
+     */
+    public function attach_commands(App $app): App
+    {
+        $app->add(new MyCommand());
+        return $app;
+    }
+```
+
+Finally you can link the provider to the CLI by adding it this way in the `bin/builder` file:
+```php
+!/usr/bin/php
+<?php
+
+use RocketLauncherBuilder\AppBuilder;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+
+AppBuilder::init(__DIR__ . '/../', [
+        MyServiceProvider::class,
+]);
+```
