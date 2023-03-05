@@ -72,4 +72,7 @@ public function get_admin_subscribers(): array {
    ];
 }
 ``` 
+
+If a class is declared as a subscriber of any type it doesn't have to be declared in `provides` but declaring it won't create an error either.
+
 ### Classes loading
