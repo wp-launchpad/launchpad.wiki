@@ -68,6 +68,7 @@ To create a service provider run the following command: `fixture MyClass`.
 It is possible to develop your own commands and add them to the Rocket launcher CLI.
 
 For that you need to create a ServiceProvider and make it implements `RocketLauncherBuilder\ServiceProviders\ServiceProviderInterface`.
+
 Your ServiceProvider will also to take 3 arguments for its constructor:
 - `RocketLauncherBuilder\Entities\Configurations $configs`: Configurations from the project.
 - `League\Flysystem\Filesystem $filesystem`: Filesystem initialized with as root the Rocket launcher's root folder.
