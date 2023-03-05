@@ -1,5 +1,6 @@
 ## How to use the CLI
 To use the CLI from Rocket launcher, you just need to execute the file `bin/builder`.
+
 If you execute without any argument it will display a help message.
 
 ## Commands available
