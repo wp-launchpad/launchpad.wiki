@@ -47,7 +47,7 @@ public function provides(): array {
 To declare which subscriber it will provider to the application each provider can use 3 methods returning ids from the subscribers from that type:
 - `get_common_subscribers`: Returns the ids of common subscribers.
 ```php
-public function provides(): array {
+public function get_common_subscribers(): array {
    return [
       'my_id_1',
       'my_id_2',
@@ -56,7 +56,7 @@ public function provides(): array {
 ``` 
 - `get_front_subscribers`: Returns the ids of front subscribers.
 ```php
-public function provides(): array {
+public function get_front_subscribers(): array {
    return [
       'my_id_1',
       'my_id_2',
@@ -64,5 +64,12 @@ public function provides(): array {
 }
 ``` 
 - `get_admin_subscribers`: Returns the ids of admin subscribers.
-
+```php
+public function get_admin_subscribers(): array {
+   return [
+      'my_id_1',
+      'my_id_2',
+   ];
+}
+``` 
 ### Classes loading
