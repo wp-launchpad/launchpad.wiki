@@ -10,3 +10,13 @@ That why most pieces of logic inside the plugin finish by a subscriber.
 ## Subscriber loading
 
 To load theses subscribers and to allow us to have IOC we are using league container that is loading inside the `inc/plugin.php` file.
+
+Inside this class we registers all Services providers from the app that provides any class that are present inside the plugin.
+
+With this service providers we will then load needed subscribers depending of the context.
+
+For that we will check if we are in a administrator context and do the following:
+
+- We will first we will load common Subscribers that are supposed to be loaded in any scenario.
+- Then we will check if we are inside the frontend mode if it is the case then we will load Subscribers from the front-end.
+- Then we will check if we are inside the admin mode if it is the case then we will load Subscribers from the admin.
