@@ -76,3 +76,26 @@ public function get_admin_subscribers(): array {
 If a class is declared as a subscriber of any type it doesn't have to be declared in `declares` but declaring it won't create an error either.
 
 ### Classes loading
+To load class each provider can use the method `register` and register classes inside it.
+
+To register a class each provider use the instance of the container provided by the method `getContainer` and then call the method `add` from the container to add it:
+```php
+/**
+ * Registers items with the container
+ *
+ * @return void
+ */
+public function register() {
+   $this->getContainer()->add( 'my_id', MyClass::class );
+}
+```
+To pass arguments to the constructor of a class we are registering we can use the `addArgument` method coupled with the method `get` from the container that will allow us to get a class or a value already registered to the container:
+```php
+public function register() {
+   $this->getContainer()->add( 'my_id', MyClass::class );
+   $this->getContainer()->add( 'my_id_2', MyClassTwo::class )
+      ->addArgument($this->getContainer()->get('my_id'));
+}
+```
+
+It is also possible to use IDs from other providers as long as you declared them in the `declares` method from that other provider.
