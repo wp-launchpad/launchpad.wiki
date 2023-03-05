@@ -80,11 +80,6 @@ To load class each provider can use the method `register` and register classes i
 
 To register a class each provider use the instance of the container provided by the method `getContainer` and then call the method `add` from the container to add it:
 ```php
-/**
- * Registers items with the container
- *
- * @return void
- */
 public function register() {
    $this->getContainer()->add( 'my_id', MyClass::class );
 }
