@@ -5,11 +5,27 @@
 ## Commands available
 With this commandline the following command are available:
 
+- `initialize`: Initialize the project.
 - `subscriber`: Generate a subscriber file and attach it to the project.
 - `provider`: Generate a service provider file and attach it to the project.
 - `test`: Generate a test file.
 - `table`: Generate files for adding a new table to the project.
 - `fixture`: Generate a fixture file and attach it to the project.
+
+### Initialize
+To initialize the project.
+It is possible to run that command only one time it is removed right after.
+
+On the command the following options are available:
+| Option        | Short option | Value              | Default | Description                                                                 |
+|:-------------:|:------------:|:------------------:|:--------|:---------------------------------------------------------------------------:|
+| name          |     n        | your name          | false   | Name from the plugin                                                        |
+| description   |     d        | your description   | false   | Description from the plugin                                                 |
+| author        |     a        | the author         | false   | Author from the plugin                                                      |
+| url           |     u        | the url            | false   | URL from the plugin                                                         |
+| php           |     p        | PHP version        | false   | Minimal PHP version to make the plugin running                              |
+| wp            |     w        | WP version         | false   | Minimal WordPress version to make the plugin running                        |
+
 
 ### Subscriber
 To create a subscriber run the following command: `subscriber Namespace/MyClass`.
