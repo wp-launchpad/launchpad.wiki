@@ -94,7 +94,7 @@ You will be then able to link the commmand to the provider this way:
 
 Finally you can link the provider to the CLI by adding it this way in the `bin/builder` file:
 ```php
-!/usr/bin/php
+#!/usr/bin/php
 <?php
 
 use RocketLauncherBuilder\AppBuilder;
