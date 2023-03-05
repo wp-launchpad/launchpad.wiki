@@ -31,7 +31,7 @@ Theses service providers are structured in 3 parts:
 - A part to load and link classes together.
 
 ### IDs declaration
-To declare which classes he will provide to the application each provider has to define its `provides` method.
+To declare which classes it will provide to the application each provider has to define its `provides` method.
 
 It is returning an array containing all IDs the provider wants to share:
 ```php
@@ -44,5 +44,9 @@ public function provides() {
 ``` 
 
 ### Subscriber declaration
+To declare which subscriber it will provider to the application each provider can use 3 methods returning ids from the subscribers from that type:
+- `get_common_subscribers`: Returns the ids of common subscribers.
+- `get_front_subscribers`: Returns the ids of front subscribers.
+- `get_admin_subscribers`: Returns the ids of admin subscribers.
 
 ### Classes loading
