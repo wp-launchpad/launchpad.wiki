@@ -20,3 +20,29 @@ For that we will check if we are in a administrator context and do the following
 - We will first we will load common Subscribers that are supposed to be loaded in any scenario.
 - Then we will check if we are inside the frontend mode if it is the case then we will load Subscribers from the front-end.
 - Then we will check if we are inside the admin mode if it is the case then we will load Subscribers from the admin.
+
+## Service providers structure 
+Each section from the project have it's own service provider.
+
+They are like the pillar sections are build around as they are the link to the container which links classes together.
+Theses service providers are structured in 3 parts:
+- A declarative part where the service provider declares which IDs (classes) he is providing.
+- A part for subscribers where the service providers declares subscribers and their type.
+- A part to load and link classes together.
+
+### IDs declaration
+To declare which classes he will provide to the application each provider has to define its `provides` method.
+
+It is returning an array containing all IDs the provider wants to share:
+```php
+public function provides() {
+   return [
+      'my_id_1',
+      'my_id_2',
+   ];
+}
+``` 
+
+### Subscriber declaration
+
+### Classes loading
