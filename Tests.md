@@ -87,7 +87,7 @@ Once we got the mock object we can then set expectation this way:
 $mock->expects()->method(12)->andReturn(45);
 ```
 
-For more information on how Mockery work you can check [[their documentation](https://github.com/mockery/mockery)](https://github.com/mockery/mockery).
+For more information on how Mockery work you can check [their documentation](https://github.com/mockery/mockery)
 
 #### Mock a function 
 
@@ -103,4 +103,4 @@ use Brain\Monkey\Functions;
 Functions\expect('get_post')->with(48)->once()->andReturn(false);
 ```
 
-For more information on how Brain Monkey work you can check [[their documentation](https://github.com/mockery/mockery)](https://github.com/mockery/mockery).
+For more information on how Brain Monkey work you can check [their documentation](https://giuseppe-mazzapica.gitbook.io/brain-monkey/).
