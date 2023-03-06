@@ -40,3 +40,67 @@ class Test_MyMethod extends TestCase {
 
 }
 ```
+
+### Mocking classes and functions
+
+Now that we know how to create a class we will now learn how to deal with a class using other or with a class using some external function from WordPress for example.
+
+Let’s imagine the class we want to test has the following content:
+
+```php
+namespace RocketLauncher\Engine\MyNamespace\MyClass;
+
+class {
+  protected $dependency;
+
+  public function __construct(\MyDependency $dependency) {
+    $this->dependency = $dependency;
+  }
+ 
+  public function my_method() {
+   $id = $this->dependency->method(12);
+   $post = get_post($id);
+  }
+}
+
+```
+
+We will in this case to mock two things:
+
+- The class `MyDependency` that our class use to use its interface without testing its content.
+- The method `get_post` that my_method use to prevent use from re-implementing the method.
+
+#### Mock a class
+
+In this boilerplate we use Mockery to mock classes.
+
+To mock a class with Mockery we use the Mockery::mock method this way:
+
+```php
+$mock = Mockery::mock(MyDependency::class);
+
+```
+
+Once we got the mock object we can then set expectation this way:
+
+```php
+$mock->expects()->method(12)->andReturn(45);
+```
+
+For more information on how Mockery work you can check [[their documentation](https://github.com/mockery/mockery)](https://github.com/mockery/mockery).
+
+#### Mock a function 
+
+To mock method in Rocker launcher we are using Brain Monkey.
+
+Brain Monkey allows us to mock function with an interface close to Mockery.
+
+To mock a function with Brain Monkey we can use the expects function this way:
+
+```php
+use Brain\Monkey\Functions;
+
+Functions\expect('get_post')->with(48)->once()->andReturn(false);
+```
+
+For more information on how Brain Monkey work you can check [[their documentation](https://github.com/mockery/mockery)](https://github.com/mockery/mockery).
