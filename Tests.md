@@ -29,10 +29,14 @@ Inside that class we will have then to add the following content:
 
 ```php
 namespace RocketLauncher\Tests\Unit\inc\Engine\MyNamespace\MyClass;
+
 use RocketLauncher\Tests\Unit\TestCase;
 
 class Test_MyMethod extends TestCase {
+
    public function testReturnAsExpected() {
+
    }
+
 }
 ```
