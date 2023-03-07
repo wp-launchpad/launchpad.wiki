@@ -161,3 +161,62 @@ return [
    ],
 ];
 ```
+
+### Use your scenarios in a test
+
+Once the fixture defined the next step is to link it to the actual test.
+
+For that we will have:
+
+- To add a provider on our old test.
+- Then replace constants by the new values provided by the provider
+
+To add a provider to your test we will have to use the docblock from the method and add it :
+
+```php
+namespace RocketLauncher\Tests\Unit\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Unit\TestCase;
+
+class Test_MyMethod extends TestCase {
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected() {
+
+   }
+
+}
+```
+
+Once we done that the data will be automatically loaded from the fixture however theses data won’t be used by our test.
+
+To do so we will have to add two parameters to your method config and expected that will be fed with values present inside of each scenario from our fixture file:
+
+```php
+namespace RocketLauncher\Tests\Unit\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Unit\TestCase;
+
+class Test_MyMethod extends TestCase {
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected($config, $expected) {
+
+   }
+
+}
+```
+
+### Generating the class and fixtures with the CLI
+
+Creating a test with fixture can be time consuming that’s why we created a way to generate it rapidly with the CLI.
+
+To generate the code we saw in the previous part, we could have use the command:
+
+`bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method` -u -s `myFirstScenario`,`mySecondScenario`
+
+To know more about the CLI, you can check [your documentation page about it](https://github.com/CrochetFeve0251/rocket-launcher/wiki/Builder#test).
