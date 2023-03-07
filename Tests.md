@@ -217,6 +217,6 @@ Creating a test with fixture can be time consuming that’s why we created a way
 
 To generate the code we saw in the previous part, we could have use the command:
 
-`bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method` -u -s `myFirstScenario`,`mySecondScenario`
+`bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method --type unit --scenarios myFirstScenario,mySecondScenario`
 
 To know more about the CLI, you can check [your documentation page about it](https://github.com/CrochetFeve0251/rocket-launcher/wiki/Builder#test).
