@@ -104,3 +104,60 @@ Functions\expect('get_post')->with(48)->once()->andReturn(false);
 ```
 
 For more information on how Brain Monkey work you can check [their documentation](https://giuseppe-mazzapica.gitbook.io/brain-monkey/).
+
+## Using Fixtures
+
+Now that we know how to create a simple unit test to check the behavior of a class, we will now learn to use fixtures to reduce the number of tests to write.
+
+### Scenarios
+
+Often  when you write tests you will have to test multiple behavior on the same method increasing rapidly the number of test and the repetition from your code.
+
+That why fixtures are used inside Rocket launcher. 
+
+Fixtures allows you to create scenarios with set of values and expectations for each of them allowing a same test to have multiple runs. 
+
+For creating a fixture nothing more simple: if we take back your exemple with the my method class that had a test at the path `tests/Unit/inc/Engine/MyNamespace/MyClass/myMethod.php' then we need to create a fixture following the exact same path at the only difference we are replacing Unit by fixture: 
+
+`tests/Fixtures/inc/Engine/MyNamespace/MyClass/myMethod.php'
+
+Then inside that file we will create an array with a entry for each scenario:
+
+```php
+return [
+   'myFirstScenario' => [
+
+   ],
+   'mySecondScenario' => [
+
+   ],
+];
+```
+
+
+Finally for each scenario we will create two sets of values:
+
+- `config` : values that we pass to the test to configure itself and initialize it
+- `expected` : values that we will match against the test to be sure the output from the test is valid.
+
+At the end our fixture file will have the following content:
+```php
+return [
+   'myFirstScenario' => [
+     'config' => [
+        'my_value' => 12,
+     ],
+     'expected' => [
+        'my_expected_value' => new stdClass(),
+     ]
+   ],
+   'mySecondScenario' => [
+     'config' => [
+        'my_value' => 15,
+     ],
+     'expected' => [
+        'my_expected_value' => false,
+     ]
+   ],
+];
+```
