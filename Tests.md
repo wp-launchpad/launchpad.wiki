@@ -117,7 +117,8 @@ That why fixtures are used inside Rocket launcher.
 
 Fixtures allows you to create scenarios with set of values and expectations for each of them allowing a same test to have multiple runs. 
 
-For creating a fixture nothing more simple: if we take back your exemple with the my method class that had a test at the path `tests/Unit/inc/Engine/MyNamespace/MyClass/myMethod.php' then we need to create a fixture following the exact same path at the only difference we are replacing Unit by fixture: 
+For creating a fixture nothing more simple: 
+if we take back your example with the my method class that had a test at the path `tests/Unit/inc/Engine/MyNamespace/MyClass/myMethod.php` then we need to create a fixture following the exact same path at the only difference we are replacing Unit by fixture: 
 
 `tests/Fixtures/inc/Engine/MyNamespace/MyClass/myMethod.php'
 
