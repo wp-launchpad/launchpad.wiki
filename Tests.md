@@ -337,6 +337,48 @@ class Test_MyMethod extends TestCase {
 
 }
 ```
+### Overriding a filter
+
+Another way to manipulate the behavior from the application during an integration test is to override some filters to change their output.
+
+To do that we proceed in 3 steps:
+
+- We create a callback on the test class returning the value we want.
+- We create a `set_up` method and register the filter and your callback inside it.
+- We create a `tear_down` and unregister the callback from the filter.
+
+This way we have the test returning the value we want during the test without impacting other tests.
+
+```php
+namespace RocketLauncher\Tests\Integration\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Integration\TestCase;
+
+class Test_MyMethod extends TestCase {
+   protected $configs;
+
+   public function set_up() {
+       parent::set_up();
+       add_filter('my_filter', [$this, 'my_callback']);
+   }
+
+   public function tear_down() {
+       remove_filter('my_filter', [$this, 'my_callback']);
+       parent::tear_down();
+   }
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected($config, $expected) {
+       $this->configs = $configs;
+   }
+
+   public function my_callback() {
+      return $this->configs['override'];
+   }
+}
+```
 
 ### Generating the class and fixtures with the CLI
 
