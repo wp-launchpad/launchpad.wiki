@@ -298,6 +298,44 @@ class Test_MyMethod extends TestCase {
 
 }
 ```
+### Isolating an action or a filter
+
+Often actions and filters registered in a plugin is also used by other part of WordPress code and that can lead to some complexity in handling the output from integration tests.
+
+That's why in Rocket launcher, you have a trait to unregister all callback except your on the action during the test.
+To disable all callback except yours you need:
+- First to use the trait `RocketLauncher\Tests\Integration\ActionTrait` for an action and `RocketLauncher\Tests\Integration\FilterTrait` for a filter.
+- Create a `set_up` method and use the method `unregisterAllCallbacksFromActionExcept` for an action and `unregisterAllCallbacksFromFilterExcept` for a filter to disable all callbacks before the test.
+- Create a `tear_down` method and use the method `restoreWpAction` for an action and `restoreWpFilter` for a filter to reset callbacks on that action/filter.
+
+```php
+namespace RocketLauncher\Tests\Integration\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Integration\TestCase;
+use RocketLauncher\Tests\Integration\ActionTrait;
+
+class Test_MyMethod extends TestCase {
+   use ActionTrait;
+
+   public function set_up() {
+       parent::set_up();
+       $this->unregisterAllCallbacksFromActionExcept('my_action', 'my_method');
+   }
+
+   public function tear_down() {
+       $this->restoreWpAction('my_action');
+       parent::tear_down();
+   }
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected($config, $expected) {
+       do_action('my_action');
+   }
+
+}
+```
 
 ### Generating the class and fixtures with the CLI
 
