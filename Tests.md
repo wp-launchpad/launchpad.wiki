@@ -390,3 +390,95 @@ To generate the code we saw in the previous part, we could have use the command:
 `bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method --type integration --scenarios myFirstScenario,mySecondScenario`
 
 To know more about the CLI, you can check [your documentation page about it](https://github.com/CrochetFeve0251/rocket-launcher/wiki/Builder#test).
+
+## Creating an external run group for my Integration tests
+
+Sometimes modifying and isolating actions and filters is not enough to make a test run in the right environment.
+
+A simple example of that is some hosts that have a specific environment and that are detectable only by using a constant.
+
+In that special case it is impossible to keep the tests isolated from the others and we will have to create it a specific run to set its own configuration and not impact any other test.
+
+### Adding a group to a class
+
+The first step when creating an external run is to identify classes to run inside that specific run.
+
+For that in Rocket launcher we use the `@group` attribute from the docblock that we will add on top of the class:
+
+```php
+namespace RocketLauncher\Tests\Integration\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Integration\TestCase;
+/**
+ * @group MyGroup
+ */
+class Test_MyMethod extends TestCase {
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected($config, $expected) {
+       $this->configs = $configs;
+   }
+}
+```
+
+### Creating a special run in the `composer.json`
+
+Once we created our class group and added it to all classes from your external run, we will now create the external run by itself.
+
+For that we will have modify our `composer.json` and more specifically the `scripts` part:
+
+- On the `test-integration` script we will have to add our group to the excluded ones to prevent our tests to  run on normal run:
+```json
+"test-integration": "\"vendor/bin/phpunit\" --testsuite integration --colors=always --configuration tests/Integration/phpunit.xml.dist --exclude-group AdminOnly,MyGroup",
+```
+- We will add a new script to run our external run with `test-integration-my-group` as key and with the follow content:
+
+`"\"vendor/bin/phpunit\" --testsuite integration --colors=always --configuration tests/Integration/phpunit.xml.dist --group MyGroup”`
+
+- Finally we will add our new external run to the `run-tests` script to make sure it will run during CI:
+```json
+"run-tests": [
+      "@test-unit",
+      "@test-integration",
+      "@test-integration-adminonly",
+      "@test-integration-my-group"
+    ],
+```
+### Loading specific resources depending on the group
+
+The last step is to add the custom values that activates only on the external run.
+
+For that we will have to modify the bootstrap file from the integration tests at the following path:
+
+`/tests/Integration/bootstrap.php`
+
+Inside the callback from the filter `muplugins_loaded` and before `require ROCKET_LAUNCHER_PLUGIN_ROOT . '/rocket-launcher.php';` , we need to use `isGroup` method from `WPMedia\PHPUnit\BootstrapManager` to add your logic:
+
+```php
+
+<?php
+namespace RocketLauncher\Tests\Integration;
+
+use WPMedia\PHPUnit\BootstrapManager;
+
+define( 'ROCKET_LAUNCHER_PLUGIN_ROOT', dirname( dirname( __DIR__ ) ) . DIRECTORY_SEPARATOR );
+define( 'ROCKET_LAUNCHER_TESTS_FIXTURES_DIR', dirname( __DIR__ ) . '/Fixtures' );
+define( 'ROCKET_LAUNCHER_TESTS_DIR', __DIR__ );
+define( 'ROCKET_LAUNCHER_IS_TESTING', true );
+
+// Manually load the plugin being tested.
+tests_add_filter(
+    'muplugins_loaded',
+    function() {
+        if ( BootstrapManager::isGroup( 'MyGroup' ) ) {
+            //your custom env
+        }
+        // Load the plugin.
+        require ROCKET_LAUNCHER_PLUGIN_ROOT . '/rocket-launcher.php';
+    }
+);
+```
+
+### Generating the external run group with the CLI
