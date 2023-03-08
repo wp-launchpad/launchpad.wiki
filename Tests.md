@@ -303,6 +303,7 @@ class Test_MyMethod extends TestCase {
 Often actions and filters registered in a plugin is also used by other part of WordPress code and that can lead to some complexity in handling the output from integration tests.
 
 That's why in Rocket launcher, you have a trait to unregister all callback except your on the action during the test.
+
 To disable all callback except yours you need:
 - First to use the trait `RocketLauncher\Tests\Integration\ActionTrait` for an action and `RocketLauncher\Tests\Integration\FilterTrait` for a filter.
 - Create a `set_up` method and use the method `unregisterAllCallbacksFromActionExcept` for an action and `unregisterAllCallbacksFromFilterExcept` for a filter to disable all callbacks before the test.
