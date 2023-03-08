@@ -249,3 +249,52 @@ Inside that class we will have then to add the following content:
 ### Launching integration tests
 
 To launch integration tests you can use the command `composer run test-integration`.
+
+### Using fixtures
+
+Once the fixture defined the next step is to link it to the actual test.
+
+For that we will have:
+
+- To add a provider on our old test.
+- Then replace constants by the new values provided by the provider
+
+To add a provider to your test we will have to use the docblock from the method and add it :
+
+```php
+namespace RocketLauncher\Tests\Integration\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Integration\TestCase;
+
+class Test_MyMethod extends TestCase {
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected() {
+
+   }
+
+}
+```
+
+Once we done that the data will be automatically loaded from the fixture however theses data won’t be used by our test.
+
+To do so we will have to add two parameters to your method config and expected that will be fed with values present inside of each scenario from our fixture file:
+
+```php
+namespace RocketLauncher\Tests\Integration\inc\Engine\MyNamespace\MyClass;
+
+use RocketLauncher\Tests\Integration\TestCase;
+
+class Test_MyMethod extends TestCase {
+
+   /**
+    * @dataProvider providerTestData
+    */
+   public function testReturnAsExpected($config, $expected) {
+
+   }
+
+}
+```
