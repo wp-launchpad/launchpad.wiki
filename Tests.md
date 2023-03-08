@@ -450,9 +450,7 @@ For that we will have modify our `composer.json` and more specifically the `scri
 
 The last step is to add the custom values that activates only on the external run.
 
-For that we will have to modify the bootstrap file from the integration tests at the following path:
-
-`/tests/Integration/bootstrap.php`
+For that we will have to modify the bootstrap file from the integration tests at the following path `/tests/Integration/bootstrap.php`.
 
 Inside the callback from the filter `muplugins_loaded` and before `require ROCKET_LAUNCHER_PLUGIN_ROOT . '/rocket-launcher.php';` , we need to use `isGroup` method from `WPMedia\PHPUnit\BootstrapManager` to add your logic:
 
@@ -482,3 +480,10 @@ tests_add_filter(
 ```
 
 ### Generating the external run group with the CLI
+Creating an external run can be time consuming that’s why we created a way to generate it rapidly with the CLI.
+
+To generate the code we saw in the previous part, we could have use the command:
+
+`bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method --type integration --external MyGroup`
+
+To know more about the CLI, you can check [your documentation page about it](https://github.com/CrochetFeve0251/rocket-launcher/wiki/Builder#test).
