@@ -220,3 +220,32 @@ To generate the code we saw in the previous part, we could have use the command:
 `bin/builder test RocketLauncher/Engine/MyNamespace/MyClass::my_method --type unit --scenarios myFirstScenario,mySecondScenario`
 
 To know more about the CLI, you can check [your documentation page about it](https://github.com/CrochetFeve0251/rocket-launcher/wiki/Builder#test).
+
+## Creating an Integration test
+
+Integration tests are here to check how classes are working together.
+
+For theses tests we will have to load a WordPress instance first and include the plugin after it loaded and that why we will have to do some setup before playing with our tests.
+
+### Setup the integration tests environment
+
+To run your integration test we will first need a SQL database for your WordPress instance.
+
+Once it is setup we will launch the following command:
+
+`bin/install-wp-tests.sh DATABASE_NAME DATABASE_USER DATABASE_PASSWORD DATABASE_HOST`
+
+That will download an install a testing version of WordPress inside your `/tmp` folder that will be use later in the integration tests.
+
+### Creating an simple integration test
+
+Inside that class we will have then to add the following content:
+
+- The namespace from your test that follows the path from your class in our example it is `RocketLauncher\Tests\Unit\inc\Engine\MyNamespace\MyClass`.
+- The definition from the class with the following name Test_ followed by the name of the method, for your example will be `Test_MyMethod`.
+- That class should be extending `RocketLauncher\Tests\Integration\TestCase`.
+- Finally that class should contain a public method starting by `test` and that describe the usage from  the test in your case it will be `testReturnAsExpected` .
+
+### Launching integration tests
+
+To launch integration tests you can use the command `composer run test-integration`.
